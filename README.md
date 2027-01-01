@@ -37,4 +37,4 @@ node tests/review.cjs
 
 ## Logo
 
-The terrarium starts as ASCII text on launch and resolves into a pixel sprite. Its character grid lives in [assets/pixel.js](assets/pixel.js). Run `node launcher.cjs` after changing the sprite to regenerate the Android launcher vector.
+The launcher and Home use a compact pixel terrarium. Android 12 and later use a padded version of the mark on the system splash screen, which fades when the library is ready. Its character grid lives in [assets/pixel.js](assets/pixel.js). Run `node launcher.cjs` after changing the sprite to regenerate the launcher and splash vectors.

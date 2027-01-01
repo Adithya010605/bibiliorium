@@ -1,11 +1,3 @@
-.welcome{position:fixed;inset:0;z-index:10;background:var(--paper);display:grid;place-items:center;animation:fadeBoot .2s .93s ease-out forwards}
-.boot{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--red);transform:translateY(-5vh)}
-.boot .reader{width:100px;height:85px;animation:arrive .55s steps(9) both}
-.boot strong{font:740 36px system-ui;animation:enter .18s ease-out both}
-.bootLine{font:600 14px monospace;overflow:hidden;white-space:nowrap;animation:loadMark .65s steps(14) .12s both}
-@keyframes loadMark{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes arrive{0%{opacity:0;transform:translateY(18px) scale(.8)}45%{opacity:1;transform:translateY(-10px) scale(1.05)}75%{transform:translateY(3px)}100%{transform:none}}
-@keyframes fadeBoot{to{opacity:0;visibility:hidden}}
 .binding .wrap,.flyleaf{transform-origin:left center}
 .spineFace{position:absolute;inset:0 auto 0 0;width:var(--depth);transform-origin:left;transform:rotateY(-90deg) translateX(-100%);background:var(--stock);color:var(--print);writing-mode:vertical-rl;text-align:center;font-size:12px;padding:8px 1px;overflow:hidden;box-shadow:inset 2px 0 4px #41250930;backface-visibility:hidden}
 .flyleaf{position:absolute;inset:1px;background:#fcf8ed;border:1px solid #d3ccba;box-shadow:inset 8px 0 7px #69583a12,2px 1px 3px #32261918}
@@ -64,9 +56,6 @@
  .win .reader,.score .reader{animation:catHop .4s steps(6) 2}
 }
 @keyframes travelIn{from{transform:translateX(0)}}
-.jarBoot{position:relative;display:grid;place-items:center;width:150px;height:124px}
-.jarBoot pre,.jarBoot .terrarium{grid-area:1/1}
-.jarBoot pre{font:700 12px/12px monospace;margin:0;white-space:pre;color:#293b35;animation:jarText .62s steps(4) both}
-.jarBoot .terrarium{width:135px;height:115px;animation:arrive .38s steps(7) .4s both}
-.readerBtn .terrarium{width:43px;height:37px}
-@keyframes jarText{0%{opacity:1;transform:scale(.9)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+.readerBtn .terrarium{width:30px;height:26px}
+.brand .readerBtn{margin-left:-7px}
+.brand .heart{right:0}

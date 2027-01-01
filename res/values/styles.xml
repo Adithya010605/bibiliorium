@@ -1,0 +1,5 @@
+<resources>
+    <style name="ReaderTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/terrarium_paper</item>
+    </style>
+</resources>

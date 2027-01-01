@@ -1,0 +1,7 @@
+<resources>
+    <style name="ReaderTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/terrarium_paper</item>
+        <item name="android:windowSplashScreenBackground">@color/terrarium_paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_mark</item>
+    </style>
+</resources>

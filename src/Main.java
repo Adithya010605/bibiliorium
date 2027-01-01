@@ -16,6 +16,7 @@ public class Main extends Activity {
  public void onCreate(Bundle b){
   super.onCreate(b);
   library=new AtomicFile(file("library.json"));
+  if(android.os.Build.VERSION.SDK_INT>=31)configureSplash();
   web=new WebView(this);
   getWindow().getDecorView().setSystemUiVisibility(8208);
   web.setBackgroundColor(0xfff8f5ed);
@@ -28,6 +29,11 @@ public class Main extends Activity {
   });
   web.getSettings().setJavaScriptEnabled(true);
   web.setWebViewClient(new WebViewClient(){
+   public void onPageFinished(WebView v,String url){
+    v.postVisualStateCallback(0,new WebView.VisualStateCallback(){
+     public void onComplete(long id){revealLibrary();}
+    });
+   }
    public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
   });
   web.addJavascriptInterface(new Bridge(),"Desk");
@@ -43,6 +49,25 @@ public class Main extends Activity {
     db=SQLiteDatabase.openDatabase(dest.getPath(),null,SQLiteDatabase.OPEN_READONLY);
    }catch(Exception e){Log.e("bibiliorium","dictionary",e);}
   }).start();
+ }
+ // Use only the system splash on Android 12+. Wait for the first rendered
+ // library frame, with a timeout in case WebView does not report readiness.
+ private boolean ready;
+ private Runnable dismissSplash;
+ @android.annotation.TargetApi(31)
+ private void configureSplash(){
+  getSplashScreen().setOnExitAnimationListener(view->{
+   dismissSplash=()->view.animate().alpha(0f).setDuration(180).withEndAction(view::remove).start();
+   if(ready)revealLibrary();
+   else view.postDelayed(this::revealLibrary,1200);
+  });
+ }
+ private void revealLibrary(){
+  ready=true;
+  if(dismissSplash!=null){
+   dismissSplash.run();
+   dismissSplash=null;
+  }
  }
  void copy(InputStream i,OutputStream o)throws IOException{
   byte[] buf=new byte[32768];int n;

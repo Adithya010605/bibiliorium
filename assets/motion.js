@@ -1,13 +1,3 @@
-function welcome(){
- if(quiet())return
- const splash=document.createElement('div')
- splash.className='welcome'
- splash.setAttribute('aria-hidden','true')
- splash.innerHTML=`<div class="boot"><div class="jarBoot"><pre>${asciiJar}</pre>${terrarium}</div><strong>bibiliorium</strong><div class="bootLine">${asciiMeter(100,12)}</div></div>`
- document.body.append(splash)
- splash.addEventListener('pointerdown',()=>splash.remove(),{once:true})
- setTimeout(()=>splash.remove(),1250)
-}
 function turnCover(binding,ms){
  const wrap=binding.querySelector('.wrap')
  const block=binding.querySelector('.paperback')

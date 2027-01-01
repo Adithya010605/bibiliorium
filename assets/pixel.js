@@ -87,41 +87,26 @@ const cat=sprite([
 ],'reader')
 // ASCII sprite shared by the Android launcher and the Home wordmark.
 const terrariumRows=[
- '........ddddddddddd........',
- '........dyyyyyyyyyd........',
- '........ddddddddddd........',
- '.........d.......d.........',
- '........d.........d........',
- '.......d......ggg..d.......',
- '......d...gg..gg....d......',
- '.....d....ggg.g......d.....',
- '....d.......gg....y...d....',
- '...d...w.....g...yyy...d...',
- '..d...w......g....y.....d..',
- '..d..w.dddd..g..dddd....d..',
- '.d....dwwwwdd.ddwwwwd....d.',
- '.d...rdwwwwwwdwwwwwwdr...d.',
- '.d...rdwwyywwdwwyywwdr...d.',
- '.d.g.rdwwwwwwdwwwwwwdr.g.d.',
- '.d.ggrdwwyywwdwwyywwdrgg.d.',
- '..dggrdwwwwwwdwwwwwwdrggd..',
- '..d.ggrddddwwdwwddddrgg.d..',
- '...dggrrrrrdddddrrrrrggd...',
- '....dggggrrrrrrrrrggggd....',
- '.....ddgggggggggggggdd.....',
- '.......ddddddddddddd.......'
+ '......ddddddddd......',
+ '......dyyyyyyyd......',
+ '......ddddddddd......',
+ '.......d.....d.......',
+ '......d....gggd......',
+ '.....d..gg.gg..d.....',
+ '....d....ggg....d....',
+ '...d......g......d...',
+ '..d..dddd.g.dddd..d..',
+ '.d..dwwwwdddwwwwd..d.',
+ '.d.rdwwwwwdwwwwwdr.d.',
+ '.d.rdwwyywdwyywwdr.d.',
+ '.dgrdwwwwwdwwwwwdrgd.',
+ '.dgrddddwwdwwddddrgd.',
+ '..dgrrrrdddddrrrrgd..',
+ '...dgggrrrrrrrgggd...',
+ '....ddgggggggggdd....',
+ '......ddddddddd......'
 ]
 const terrarium=sprite(terrariumRows,'reader terrarium')
-const asciiJar=String.raw`      _____
-      |===|
-     /     \
-    /  \\// \
-   /    |   \
-  | .---.---. |
-  | | ..|.. | |
-  | |___|___| |
-  ( *\__V__/* )
-   \_________/`
 const heart=sprite(['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],'heart')
 function readerButton(){
  return `<button class="readerBtn" aria-label="Send a heart to the book terrarium" onclick="petReader(this)">${terrarium}${heart}</button>`
@@ -131,8 +116,4 @@ function petReader(el){
  clearTimeout(el.rest)
  el.classList.add('happy')
  el.rest=setTimeout(()=>el.classList.remove('happy'),1100)
-}
-function asciiMeter(percent,length=16){
- const full=Math.min(length,Math.max(0,Math.round(length*percent/100)))
- return '<span class="ascii" aria-hidden="true">[<b>'+'#'.repeat(full)+'</b><i>'+'.'.repeat(length-full)+'</i>]</span>'
 }

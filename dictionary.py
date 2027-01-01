@@ -1,6 +1,8 @@
 import sqlite3,json,pathlib,sys
 base=pathlib.Path(sys.argv[1])
-db=sqlite3.connect('assets/lexicon.db')
+tmp=pathlib.Path('build/lexicon.db')
+tmp.parent.mkdir(exist_ok=True)
+db=sqlite3.connect(tmp)
 db.executescript('drop table if exists lex; create table lex(term text primary key, senses text) without rowid;')
 words={}
 for kind in ['noun','verb','adj','adv']:
@@ -20,3 +22,5 @@ for f in base.glob('*.exc'):
 print(len(words))
 db.executemany('insert into lex values(?,?)',((k,json.dumps(v)) for k,v in sorted(words.items())))
 db.commit()
+db.close()
+tmp.replace('assets/lexicon.db')

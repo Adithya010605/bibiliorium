@@ -11,12 +11,11 @@ An offline reading journal for Android 10 and later. Organise books on coloured 
 
 ## Build
 
-Use Bash, JDK 21, Android SDK Platform 36, Build Tools 36.0.0 and an Android debug key in ~/.android/debug.keystore. Set ANDROID_HOME if your SDK is outside ~/Android/Sdk.
+Use Bash, JDK 21, Python 3, curl, sha256sum, Android SDK Platform 36 and Build Tools 36.0.0. Set ANDROID_HOME if your SDK is outside ~/Android/Sdk.
 
-Extract the [WordNet archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip) and run the following from the project root.
+The first build downloads and verifies the WordNet archive. To build without network access, place the [archive](https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip) at `build/wordnet.zip`. The build reuses the Android debug key in `~/.android/debug.keystore` or creates one if absent.
 
 ```sh
-python3 dictionary.py /path/to/wordnet
 bash build.sh
 adb install -r bibiliorium.apk
 ```

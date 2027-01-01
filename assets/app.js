@@ -107,7 +107,7 @@ function saveFolder(id,remove=false){
 function library(){
  const active=readingList()
  const recent=active.find(b=>b.id===homeChoice)||active.find(b=>b.page>0)||active[0]
- return `<header class="mast"><div class="brand grow"><h1>Dacha</h1>${readerButton()}</div>${ib('search','Search books','searching=!searching;query=\'\';render()')}${ib('plus','Add book','editBook()','primary')}</header>
+ return `<header class="mast"><div class="brand grow"><h1>bibiliorium</h1>${readerButton()}</div>${ib('search','Search books','searching=!searching;query=\'\';render()')}${ib('plus','Add book','editBook()','primary')}</header>
  ${searching?'<input id="query" aria-label="Search books" placeholder="Title or author" oninput="query=this.value;shelf()">':recent&&filter<=1?resumeCard(recent):''}
  <div id="reminder"></div><div class="row catalog"><h2 class="grow">Library <small>${data.books.length}</small></h2>
  ${ib('folder','New shelf','folderDialog()')}

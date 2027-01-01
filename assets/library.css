@@ -59,7 +59,7 @@
 /* Library */
 :root{--red:#2c493e;--ink:#242b27}
 .mast{margin:0 0 16px;gap:8px}
-.mast h1{font:720 32px/1.2 system-ui}
+.mast h1{font:720 clamp(19px,7.2vw,32px)/1.2 system-ui;white-space:nowrap}
 .mast .icon:not(.primary),.catalog .icon:not(.primary),.rack .icon:not(.primary){background:none;color:var(--ink)}
 .resume{display:flex;align-items:center;gap:9%;padding:14px 4px 24px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .mini{display:block;width:30%;aspect-ratio:.69;margin-left:1%;transform:perspective(740px) rotateY(-20deg) rotateX(10deg) rotateZ(-6deg);transform-style:preserve-3d}

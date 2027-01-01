@@ -41,7 +41,7 @@ public class Main extends Activity {
      if(!tmp.renameTo(dest))throw new IOException();
     }
     db=SQLiteDatabase.openDatabase(dest.getPath(),null,SQLiteDatabase.OPEN_READONLY);
-   }catch(Exception e){Log.e("Dacha","dictionary",e);}
+   }catch(Exception e){Log.e("bibiliorium","dictionary",e);}
   }).start();
  }
  void copy(InputStream i,OutputStream o)throws IOException{

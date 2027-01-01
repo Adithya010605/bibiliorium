@@ -85,9 +85,46 @@ const cat=sprite([
  '...ddrrrrrrrrrdd....',
  '.....dd.....dd......'
 ],'reader')
+// ASCII sprite shared by the Android launcher and the Home wordmark.
+const terrariumRows=[
+ '........ddddddddddd........',
+ '........dyyyyyyyyyd........',
+ '........ddddddddddd........',
+ '.........d.......d.........',
+ '........d.........d........',
+ '.......d......ggg..d.......',
+ '......d...gg..gg....d......',
+ '.....d....ggg.g......d.....',
+ '....d.......gg....y...d....',
+ '...d...w.....g...yyy...d...',
+ '..d...w......g....y.....d..',
+ '..d..w.dddd..g..dddd....d..',
+ '.d....dwwwwdd.ddwwwwd....d.',
+ '.d...rdwwwwwwdwwwwwwdr...d.',
+ '.d...rdwwyywwdwwyywwdr...d.',
+ '.d.g.rdwwwwwwdwwwwwwdr.g.d.',
+ '.d.ggrdwwyywwdwwyywwdrgg.d.',
+ '..dggrdwwwwwwdwwwwwwdrggd..',
+ '..d.ggrddddwwdwwddddrgg.d..',
+ '...dggrrrrrdddddrrrrrggd...',
+ '....dggggrrrrrrrrrggggd....',
+ '.....ddgggggggggggggdd.....',
+ '.......ddddddddddddd.......'
+]
+const terrarium=sprite(terrariumRows,'reader terrarium')
+const asciiJar=String.raw`      _____
+      |===|
+     /     \
+    /  \\// \
+   /    |   \
+  | .---.---. |
+  | | ..|.. | |
+  | |___|___| |
+  ( *\__V__/* )
+   \_________/`
 const heart=sprite(['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],'heart')
 function readerButton(){
- return `<button class="readerBtn" aria-label="Pet the library cat" onclick="petReader(this)">${cat}${heart}</button>`
+ return `<button class="readerBtn" aria-label="Send a heart to the book terrarium" onclick="petReader(this)">${terrarium}${heart}</button>`
 }
 function petReader(el){
  if(!el)return

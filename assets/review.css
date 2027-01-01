@@ -64,3 +64,9 @@
  .win .reader,.score .reader{animation:catHop .4s steps(6) 2}
 }
 @keyframes travelIn{from{transform:translateX(0)}}
+.jarBoot{position:relative;display:grid;place-items:center;width:150px;height:124px}
+.jarBoot pre,.jarBoot .terrarium{grid-area:1/1}
+.jarBoot pre{font:700 12px/12px monospace;margin:0;white-space:pre;color:#293b35;animation:jarText .62s steps(4) both}
+.jarBoot .terrarium{width:135px;height:115px;animation:arrive .38s steps(7) .4s both}
+.readerBtn .terrarium{width:43px;height:37px}
+@keyframes jarText{0%{opacity:1;transform:scale(.9)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}

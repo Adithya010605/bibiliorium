@@ -10,7 +10,7 @@ assert(journey(50,true).includes('Fish'))
 assert(journey(50).includes('translateX(50%)'))
 assert(journey(112).includes('translateX(100%)'))
 assert.equal(asciiMeter(50).replace(/<[^>]+>/g,''),'[########........]')
-assert(readerButton().includes('Pet the library cat'))
+assert(readerButton().includes('Send a heart to the book terrarium'))
 assert(icon('Library').includes('crispEdges'))
 data.entries=[{id:1,kind:1,book:1,word:'Yeti'},{id:2,kind:1,book:2,word:'Abbey'},{id:3,kind:1,book:1,word:'Orchid'},{id:4,kind:0,book:2,text:'note B'},{id:5,kind:0,book:1,text:'note A'}]
 savedMode=1;tab=1

@@ -34,3 +34,7 @@ Run with Node.js from the project root.
 node tests/collections.cjs
 node tests/review.cjs
 ```
+
+## Logo
+
+The terrarium starts as ASCII text on launch and resolves into a pixel sprite. Its character grid lives in [assets/pixel.js](assets/pixel.js). Run `node launcher.cjs` after changing the sprite to regenerate the Android launcher vector.

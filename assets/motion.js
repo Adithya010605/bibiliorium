@@ -3,7 +3,7 @@ function welcome(){
  const splash=document.createElement('div')
  splash.className='welcome'
  splash.setAttribute('aria-hidden','true')
- splash.innerHTML=`<div class="boot">${cat}<strong>bibiliorium</strong><div class="bootLine">${asciiMeter(100,12)}</div></div>`
+ splash.innerHTML=`<div class="boot"><div class="jarBoot"><pre>${asciiJar}</pre>${terrarium}</div><strong>bibiliorium</strong><div class="bootLine">${asciiMeter(100,12)}</div></div>`
  document.body.append(splash)
  splash.addEventListener('pointerdown',()=>splash.remove(),{once:true})
  setTimeout(()=>splash.remove(),1250)

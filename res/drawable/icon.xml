@@ -1,4 +1,4 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-<path android:fillColor="#884434" android:pathData="M0,0H96V96H0Z"/>
-<path android:strokeColor="#fff1cf" android:strokeWidth="4" android:pathData="M19,44L48,20L77,44M26,42V65L48,72L70,65V42L48,49L26,42M48,49V72"/>
-</vector>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/terrarium_paper"/>
+    <foreground android:drawable="@drawable/terrarium"/>
+</adaptive-icon>

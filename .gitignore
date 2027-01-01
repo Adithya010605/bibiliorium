@@ -1,0 +1,12 @@
+/build/
+/assets/lexicon.db*
+*.apk
+*.idsig
+*.keystore
+*.jks
+local.properties
+.env
+.idea/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,94 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f8f5ed;--ink:#342f29;--red:#8e4434;--line:#ded8cb;--dim:#71695d}
+body{margin:auto;max-width:720px;color:var(--ink);background:var(--paper);font:15px/1.5 sans-serif;overflow-wrap:anywhere}
+main{padding:18px 21px 105px}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3,.serif{font-family:serif;line-height:1.2;text-wrap:balance}
+h1{font-size:35px}h2{font-size:25px}h3,.serif{font-size:19px}
+p{white-space:pre-wrap;text-wrap:pretty}
+small,.muted,label{color:var(--dim);font-size:13px}
+button,select,input,textarea{color:inherit;font:inherit;border:0;background:none;min-height:44px;padding:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500;color:var(--red);transition:transform .14s ease-out}
+button:active{transform:scale(.96)}
+svg{width:22px;height:22px;flex:none}
+.icon{width:44px;border-radius:50%}
+.primary{background:var(--red);color:white;padding:0 18px;border-radius:24px}
+.icon.primary{padding:0}
+.row,header{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}
+header{margin-bottom:18px}
+.grow{flex:1;min-width:0}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:12px 0 18px;overflow:auto}
+.tabs button{font-size:14px;white-space:nowrap;color:var(--dim);border-bottom:2px solid transparent}
+.tabs .active{border-color:var(--red);color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;padding:7px 0}
+nav button{flex:1;flex-direction:column;font-size:12px;gap:3px;color:var(--dim);min-height:52px}
+nav .active{color:var(--red);font-weight:bold}
+nav .active svg{fill:#efdfd0}
+.empty{text-align:center;padding:48px 10px 25px}
+.empty svg{width:44px;height:44px;color:var(--red);margin-bottom:14px}
+.empty p{margin:12px auto 22px;max-width:260px;color:var(--dim)}
+input,textarea,select{width:100%;background:#fffcf6;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font-size:16px;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+label{display:block;margin:14px 0 5px}
+select.sort{width:auto;max-width:135px;background:none;border:0;font-size:13px;padding:0;color:var(--dim)}
+.card{width:100%;text-align:left;justify-content:start;color:inherit;font-weight:400;padding:18px 0;border-bottom:1px solid var(--line);gap:18px}
+.track{height:4px;background:#e4decf;border-radius:4px;margin:12px 0 5px}
+.track div{height:100%;background:var(--red);border-radius:4px}
+.entry{padding:16px 0;border-bottom:1px solid var(--line)}
+.entry p{margin:7px 0}
+.entry small{display:block}
+dialog{border:0;background:var(--paper);color:inherit;border-radius:22px 22px 0 0;padding:18px 22px 26px;width:min(100%,580px);max-width:100%;max-height:94dvh;margin:auto auto 0}
+dialog::backdrop{background:#28201566}
+dialog header{margin:0}
+.wide{width:100%;margin-top:18px}
+aside{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 20px;border-radius:24px;white-space:nowrap}
+aside:empty{display:none}
+.error{color:var(--red)}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){main>section,dialog[open]{animation:enter .18s ease-out}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+body{font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums;--dim:#645e53}
+h1,h2,h3,strong,button,select,label,.tabs button,nav button{font-weight:650}
+h3{font-family:inherit;font-size:18px}
+small{font-weight:500}
+button{font-size:14px}
+button.icon:not(.primary){background:#eee8dc;color:var(--red)}
+.tabs{gap:2px;border:0;background:#eee9df;border-radius:13px;padding:4px;margin-bottom:10px}
+.tabs button{border:0;flex:1;border-radius:10px;min-height:39px;padding:0 7px;font-size:13px}
+.tabs button.active{background:#fffcf6;box-shadow:0 1px 4px #3729181a}
+.pagehead{border-bottom:1px solid var(--line);padding:6px 0 18px;color:#50392d}
+.pagehead svg{width:32px;height:32px;color:var(--red)}
+dialog{padding-top:10px}
+dialog header{position:sticky;top:-10px;background:var(--paper);z-index:2;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+dialog header:before{content:"";position:absolute;top:2px;left:45%;width:10%;height:4px;background:#c8bfaf;border-radius:5px}
+dialog .error:not(:empty){padding:12px;background:#f6e3d8;border-radius:10px;margin:10px 0}
+select,select::picker(select){appearance:base-select}
+select::picker(select){border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px;box-shadow:0 6px 24px #382b1a2b;min-width:155px;max-height:42dvh}
+option{padding:12px;border-radius:11px;font-size:15px;font-weight:550}
+option:checked{background:#ecdfd0;color:var(--red)}
+select.sort{width:116px;padding:10px;background:#eee9df;border-radius:12px;min-height:42px}
+.pick{min-height:60px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+.pick input{width:21px;flex:none}
+input{accent-color:var(--red)}
+.steps button{background:#ede5d9;flex:1;border-radius:14px}
+.rack{margin:16px 0;background:#efeadd;border:1px solid #e3daca;border-radius:18px;overflow:hidden}
+.rack>.row{padding:8px 10px;gap:4px}
+.fold{color:#493b2e;font-size:17px;text-align:left}
+.fold svg{width:17px;transition:transform .18s ease-out}
+.fold[aria-expanded=true] svg{transform:rotate(90deg)}
+.rack .icon:not(.primary){background:#faf7ee}
+.fold small{background:#e4dbca;padding:2px 9px;border-radius:12px;margin-right:5px}
+.drawer{position:relative}
+.drawer:has(.rail):before{content:"";position:absolute;top:146px;width:100%;height:9px;background:#bd9976;box-shadow:0 -4px #dac2a2,0 2px #9c795a,0 6px 8px #593e272b}
+.rail{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:10px 13px 18px;gap:16px;scroll-padding:13px}
+.volume{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;scroll-snap-align:start;width:110px;flex:none;color:var(--ink);text-align:left}
+.volume strong,.volume small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.volume small{font-size:12px;margin:2px 0}
+@keyframes slide{from{transform:translateY(24px);opacity:.4}}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:slide .18s ease-out}
+ .drawer,aside:not(:empty){animation:enter .18s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.fold svg{transition:none}}
